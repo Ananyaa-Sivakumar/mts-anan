@@ -1,0 +1,99 @@
+/* Container for the whole component */
+.account-id-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+/* Heading for the Account ID input section */
+.account-id-input h2 {
+  font-size: 24px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Style for the Account ID input field */
+.account-id-input input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.account-id-input input[type="number"]:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Button style */
+.account-id-input .btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.account-id-input .btn:hover {
+  background-color: #0056b3;
+}
+
+/* Account Details Section */
+h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-top: 20px;
+  color: #333;
+}
+
+div p {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+div p strong {
+  color: #333;
+}
+
+/* Error Message Style */
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  border-radius: 5px;
+  padding: 15px;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.error-message p {
+  margin: 0;
+}
+
+/* Styling for the account details section */
+div * {
+  max-width: 100%;
+  word-wrap: break-word;
+}
+
+/* Add space between each section */
+.account-id-input,
+.account-id-input + div {
+  margin-bottom: 20px;
+}

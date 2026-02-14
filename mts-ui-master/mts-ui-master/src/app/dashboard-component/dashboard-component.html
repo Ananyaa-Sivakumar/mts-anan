@@ -1,0 +1,22 @@
+<div class="dashboard-container">
+  <!-- Account Balance Section -->
+  <div *ngIf="bal !== null; else loading">
+    <h2>Account Balance</h2>
+    <div class="balance-card">
+      <p><strong>Balance:</strong> {{ bal | currency: 'INR' }}</p>
+    </div>
+  </div>
+
+  <!-- Loading state (shown when balance is being fetched) -->
+  <ng-template #loading>
+    <div class="loading-container">
+      <p>Loading account balance...</p>
+      <div class="spinner"></div>
+    </div>
+  </ng-template>
+
+  <!-- Error state (shown when there's an issue fetching the balance) -->
+  <div *ngIf="bal === null" class="error-message">
+    <p>Error: Account balance could not be retrieved.</p>
+  </div>
+</div>

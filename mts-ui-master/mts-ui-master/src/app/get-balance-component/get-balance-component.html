@@ -1,0 +1,30 @@
+<div class="dashboard-container">
+  
+  <!-- Balance Section: Display balance or show loading/error -->
+  <div *ngIf="bal; else loading">
+    <h2>Account Balance</h2>
+    <div class="balance-card">
+      <p><strong>Balance:</strong> {{ bal | currency: 'INR' }}</p>
+    </div>
+  </div>
+
+  <!-- Loading state (shown when balance is being fetched) -->
+  <ng-template #loading>
+    <div class="loading-container">
+      <p>Loading account balance...</p>
+      <div class="spinner"></div>
+    </div>
+  </ng-template>
+
+  <!-- Error state (shown when there's an issue fetching the balance) -->
+  <div *ngIf="!bal" class="error-message">
+    <p>Error: Account balance could not be retrieved.</p>
+  </div>
+</div>
+
+<!-- Action Buttons -->
+<!-- <div class="action-buttons">
+  <button (click)="navigateToTransfer()" class="btn btn-primary">Transfer</button>
+  <button (click)="navigateToHistory()" class="btn btn-secondary">History</button>
+  <button (click)="logout()" class="btn btn-danger">Logout</button>
+</div> -->

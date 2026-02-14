@@ -1,0 +1,80 @@
+<div class="page">
+ 
+  <h2 class="title">Transaction History</h2>
+ 
+  <!-- Filters -->
+  <div class="filter-tabs">
+    <button
+      [class.active]="filter === 'all'"
+      (click)="setFilter('all')">All</button>
+ 
+    <button
+      [class.active]="filter === 'sent'"
+      (click)="setFilter('sent')">Sent</button>
+ 
+    <button
+      [class.active]="filter === 'received'"
+      (click)="setFilter('received')">Received</button>
+  </div>
+ 
+  <!-- Account Input -->
+  <div class="search-box">
+    <input
+      type="number"
+      placeholder="Enter Account ID"
+      [(ngModel)]="id"
+    />
+    <button (click)="getTransactions()">View</button>
+  </div>
+ 
+  <!-- Transactions -->
+  <div class="transaction-list">
+ 
+    @for (tx of filteredTransactions; track tx.id) {
+ 
+      <div class="tx-card">
+ 
+        <!-- Arrow -->
+        <div
+          class="arrow-circle"
+          [ngClass]="tx.fromAccountid === id ? 'sent' : 'received'">
+ 
+          {{ tx.fromAccountid === id ? '↑' : '↓' }}
+ 
+        </div>
+ 
+        <!-- Content -->
+        <div class="tx-content">
+ 
+          <p class="tx-title">
+            ₹{{ tx.amount }}
+            {{ tx.fromAccountid === id
+              ? 'transferred to ' + tx.toName
+              : 'transferred from ' + tx.fromName }}
+          </p>
+ 
+          <p class="tx-date">
+            {{ tx.createdOn | date:'medium' }}
+          </p>
+ 
+        </div>
+ 
+        <!-- Right Side -->
+        <div class="right-side">
+ 
+          <span class="tick">✔</span>
+ 
+          <div
+            class="status-line"
+            [ngClass]="tx.fromAccountid === id ? 'green' : 'red'">
+          </div>
+ 
+        </div>
+ 
+      </div>
+ 
+    }
+ 
+  </div>
+ 
+</div>

@@ -1,0 +1,46 @@
+<div class="container">
+ 
+  <h2>Money Transfer</h2>
+ 
+  <div class="input-section">
+    <input
+      type="number"
+      [(ngModel)]="fromAccountid"
+      placeholder="Enter From id"
+      class="input-box"
+    />
+    <input
+      type="number"
+      [(ngModel)]="toAccountid"
+      placeholder="Enter To id"
+      class="input-box"
+    />
+    <input
+      type="number"
+      [(ngModel)]="amount"
+      placeholder="Amount to be transfered: "
+      class="input-box"
+    />
+ 
+    <button
+      (click)="postTransfer()"
+      class="btn"
+    >
+      Transfer
+    </button>
+  </div>
+  <div>
+  @if (response != undefined) {
+    <div class="result">
+        <h3>Transaction Id: {{ response.transactionId }}</h3>
+        <h3>Account Status: {{ response.status }}</h3>
+        <h3>Debited From: {{ response.debitedFrom }}</h3>
+        <h3>Credited To: {{ response.creditedTo }}</h3>
+        <h3>Amount: {{ response.amount }}</h3>
+        <h3> {{ response.message }}</h3>
+    </div>
+  }
+  </div>
+</div>
+
+

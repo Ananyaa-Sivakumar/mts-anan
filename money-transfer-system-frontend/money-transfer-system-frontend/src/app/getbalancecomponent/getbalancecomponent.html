@@ -1,0 +1,26 @@
+<div class="container">
+ 
+  <h2>Account Balance</h2>
+ 
+  <div class="input-section">
+    <input
+      type="number"
+      [(ngModel)]="id"
+      placeholder="Enter Account ID"
+      class="input-box"
+    />
+ 
+    <button
+      (click)="getBalance()"
+      class="btn"
+    >
+      Get Balance
+    </button>
+  </div>
+  @if (balance !== undefined) {
+    <div class="result">
+      <h3>Balance: ₹ {{ balance }}</h3>
+    </div>
+  }
+ 
+</div>

@@ -1,0 +1,68 @@
+body {
+  background: #f5f6fa;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.dash-page {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+}
+
+.greet {
+  margin: 0;
+  color: gray;
+}
+ 
+.name {
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+.balance-card {
+  background: navy;
+  color: white;
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 25px;
+  cursor: pointer;
+ 
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.15),
+    0 8px 20px rgba(0,0,0,0.1);
+}
+ 
+.balance-card p {
+  margin: 0;
+  opacity: 0.8;
+}
+ 
+.balance-card h1 {
+  margin: 10px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.action {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+ 
+  box-shadow:
+    0 3px 8px rgba(0,0,0,0.08);
+}
+ 
+.action p {
+  margin-top: 10px;
+  font-weight: 500;
+}
+ 
+.logout {
+  background: #ffecec;
+}

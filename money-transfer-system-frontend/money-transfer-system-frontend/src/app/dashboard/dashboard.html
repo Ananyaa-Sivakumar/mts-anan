@@ -1,0 +1,36 @@
+<p>dashboard works!</p>
+
+<div class="dash-page">
+
+  <h3 class="greet">Welcome back,</h3>
+  <h2 class="name">{{ username }}</h2>
+
+  <div class="balance-card" routerLink="/balance">
+    <p>Available Balance</p>
+    <h1>₹ View</h1>
+    <span>Tap to check balance</span>
+  </div>
+
+  <div class="grid">
+
+    <div class="action" routerLink="/transfer">
+      💸
+      <p>Transfer</p>
+    </div>
+
+    <div class="action" routerLink="/transactions">
+      📜
+      <p>History</p>
+    </div>
+
+    <div class="action" routerLink="/profile">
+      <p>Profile</p>
+    </div>
+
+    <div class="action logout" (click)="logout()">
+      <p>Logout</p>
+    </div>
+
+  </div>
+
+</div>

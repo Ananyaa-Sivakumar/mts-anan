@@ -1,0 +1,35 @@
+<h1 align="center">Account List</h1>
+
+<div class="container">
+    <table class="table table-striped table-bordered table-hover">
+        <thead>
+        <tr>
+            <th>ACC ID</th>
+            <th>HOLDER NAME</th>
+            <th>BALANCE</th>
+            <th>VERSION</th>
+            <th>LAST UPDATED</th>
+            <th>STATUS</th>
+            <!-- <th>
+                <a class="btn btn-primary" routerLink="/?????">Add Account</a>
+            </th> -->
+           
+        </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let a of accts">
+                <td>{{a.id}}</td>
+                <td>{{a.holderName}}</td>
+                <td>{{a.balance}}</td>
+                <td>{{a.version}}</td>
+                <td>{{a.lastUpdated}}</td>
+                <td>{{a.status}}</td>
+                <!-- <td>
+<a class="btn btn-warning" routerLink="['/editemp/',e.empId]">Update</a>&nbsp;&nbsp;&nbsp;
+<a class="btn btn-danger" (click) = "(deleteEmployee(e.empId))">Delete</a>
+</td> -->
+            </tr>
+        </tbody>
+    </table>
+</div>
+

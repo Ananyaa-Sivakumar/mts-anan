@@ -1,0 +1,75 @@
+/* Page Centering */
+body {
+  background: #f5f6fa;
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+}
+ 
+/* Main Card */
+.container {
+  max-width: 380px;
+  margin: 80px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 16px;
+ 
+  /* Floating shadow */
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.08),
+    0 8px 20px rgba(0,0,0,0.06);
+}
+ 
+/* Title */
+.container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 20px;
+}
+ 
+/* Input Row */
+.input-section {
+  display: flex;
+  gap: 10px;
+}
+ 
+/* Input */
+.input-box {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+ 
+/* Button */
+.btn {
+  background: navy;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+ 
+.btn:hover {
+  opacity: 0.85;
+}
+ 
+/* Result Box */
+.result {
+  margin-top: 25px;
+  padding: 15px;
+  background: #f8f9ff;
+  border-radius: 12px;
+  text-align: center;
+ 
+  box-shadow:
+    0 3px 8px rgba(0,0,0,0.06);
+}
+ 
+.result h3 {
+  margin: 0;
+  font-size: 18px;
+}

@@ -1,0 +1,39 @@
+<div class="container">
+ 
+  <h2>My Account</h2>
+ 
+  <!-- ID Input -->
+  <div class="form-group">
+    <label for="id">Enter Account ID</label>
+    <input
+      type="number"
+      id="id"
+      class="form-control"
+      [(ngModel)]="id"
+      placeholder="id"
+    />
+  </div>
+ 
+  <!-- Button -->
+  <button
+    class="btn btn-primary"
+    (click)="getAccount()"
+  >
+    Get Details
+  </button>
+ 
+  <!-- Result -->
+  <div class="result-box">
+ @if (account) {
+    <h3>Account Details</h3>
+ 
+    <p><b>ID:</b> {{ account.id }}</p>
+    <p><b>Holder Name:</b> {{ account.holderName }}</p>
+    <p><b>Balance:</b> ₹ {{ account.balance }}</p>
+    <p><b>Version:</b> {{ account.version }}</p>
+    <p><b>Status:</b> {{ account.status }}</p>
+    <p><b>Last Updated:</b> {{ account.lastUpdated }}</p>
+ }
+  </div>
+ 
+</div>

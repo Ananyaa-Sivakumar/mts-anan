@@ -1,0 +1,25 @@
+<div *ngIf="trans.length > 0; else noTransactions">
+  <h2>Transaction Logs</h2>
+  <ul>
+    <li *ngFor="let transaction of trans">
+      <p><strong>Transaction ID:</strong> {{ transaction.id }}</p>
+      <p><strong>From Account ID:</strong> {{ transaction.fromAccountid }}</p>
+      <p><strong>To Account ID:</strong> {{ transaction.toAccountid }}</p>
+      <p><strong>Status:</strong> {{ transaction.status }}</p>
+      <p><strong>Failure Reason:</strong> {{ transaction.failureReason || 'N/A' }}</p>
+      <p><strong>Idempotency Key:</strong> {{ transaction.idempotencyKey }}</p>
+      <p><strong>Created On:</strong> {{ transaction.createdOn | date: 'short' }}</p>
+      <p><strong>Amount:</strong> {{ transaction.amount | currency : 'INR' }}</p>
+    </li>
+  </ul>
+</div>
+
+<!-- Template when no transactions are found -->
+<ng-template #noTransactions>
+  <p>No transactions available.</p>
+</ng-template>
+
+<!-- Error message in case there is an issue loading the transactions -->
+<div *ngIf="trans.length === 0" class="error-message">
+  <p>Error loading transactions. Please try again later.</p>
+</div>

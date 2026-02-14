@@ -1,0 +1,79 @@
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="20" fill="url(#brandGrad)"/>
+          <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle"
+                fill="white" font-size="18" font-family="serif" font-weight="700">₹</text>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#2563EB"/>
+              <stop offset="1" stop-color="#1d4ed8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h1 class="brand-title">Money Transfer</h1>
+      <p class="brand-sub">Secure Banking Portal</p>
+    </div>
+
+    <form class="login-form" (ngSubmit)="onLogin()" #loginForm="ngForm" novalidate>
+
+      <div class="form-group" [class.has-error]="usernameInput.invalid && usernameInput.touched">
+        <label for="username">Username</label>
+        <div class="input-wrapper">
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Enter your username"
+            [(ngModel)]="username"
+            #usernameInput="ngModel"
+            required
+          />
+        </div>
+        <span class="error-msg" *ngIf="usernameInput.invalid && usernameInput.touched">
+          Username is required
+        </span>
+      </div>
+
+      <div class="form-group" [class.has-error]="passwordInput.invalid && passwordInput.touched">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input
+            id="password"
+            name="password"
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="Enter your password"
+            [(ngModel)]="password"
+            #passwordInput="ngModel"
+            required
+          />
+          <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+        <span class="error-msg" *ngIf="passwordInput.invalid && passwordInput.touched">
+          Password is required
+        </span>
+      </div>
+
+      <div class="alert-error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="btn-login"
+        [disabled]="isLoading || loginForm.invalid"
+      >
+        {{ isLoading ? 'Authenticating...' : 'Login' }}
+      </button>
+
+    </form>
+
+    <p class="footer-note">Secured with Basic Authentication &bull; Money Transfer System</p>
+  </div>
+</div>

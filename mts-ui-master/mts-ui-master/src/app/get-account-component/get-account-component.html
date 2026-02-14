@@ -1,0 +1,30 @@
+<div class="account-id-input">
+  <h2>Enter Account ID</h2>
+  
+  <!-- Input field to enter Account ID -->
+  <input type="number" [(ngModel)]="accountId" placeholder="Enter Account ID" />
+  
+  <!-- Button to fetch account details -->
+  <button (click)="fetchAccountDetails()" class="btn btn-primary">Get Account Details</button>
+</div>
+
+<!-- Account Details Section -->
+<div *ngIf="acct">
+  <h2>Account Details</h2>
+  <div *ngIf="acct">
+    <p><strong>Account ID:</strong> {{ acct.id }}</p>
+    <p><strong>Account Holder Name:</strong> {{ acct.holderName }}</p>
+    <p><strong>Balance:</strong> {{ acct.balance | currency :'INR' }}</p>
+    <p><strong>Version:</strong> {{ acct.version }}</p>
+    <p><strong>LastUpdated:</strong> {{ acct.lastUpdated }}</p>
+    <p><strong>Status:</strong> {{ acct.status }}</p>
+    <!-- Add any other account details here -->
+  </div>
+</div>
+
+
+
+<!-- Error handling message -->
+<div *ngIf="errorMessage" class="error-message">
+  <p>{{ errorMessage }}</p>
+</div>
